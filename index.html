@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דרך החלון - בנה כל דבר דיגיטלי בלי שורת קוד אחת</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --primary-light: #FCD34D;
+            --dark: #0F172A;
+            --dark-lighter: #1E293B;
+            --dark-mid: #162032;
+            --gray: #94A3B8;
+            --gray-light: #CBD5E1;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --red: #EF4444;
+            --green: #22C55E;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        /* Highlight marker effect */
+        .mark {
+            background: linear-gradient(to top, rgba(245, 158, 11, 0.25) 35%, transparent 35%);
+            padding: 0 4px;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--dark);
+            padding: 20px 52px;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(245, 158, 11, 0.3);
+            animation: pulse-glow 2.5s ease-in-out infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(245, 158, 11, 0.45);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 4px 24px rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 4px 32px rgba(245, 158, 11, 0.5); }
+        }
+
+        .cta-sub {
+            display: block;
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .cta-break {
+            padding: 56px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(150deg, #080e1a 0%, var(--dark) 40%, var(--dark-lighter) 100%);
+            color: var(--white);
+            padding: 80px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -40%;
+            width: 180%;
+            height: 180%;
+            background: radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: var(--primary);
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 36px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5.5vw, 60px);
+            font-weight: 900;
+            line-height: 1.2;
+            max-width: 820px;
+            margin: 0 auto 28px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(17px, 2.8vw, 22px);
+            font-weight: 300;
+            color: var(--gray-light);
+            max-width: 680px;
+            margin: 0 auto 52px;
+            line-height: 1.7;
+        }
+
+        /* ============ TRUST BAR ============ */
+        .trust-bar {
+            background: var(--dark-lighter);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .trust-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .trust-item {
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .trust-item strong {
+            color: var(--primary);
+            font-size: 18px;
+            display: block;
+            font-weight: 800;
+        }
+
+        /* ============ STORY ============ */
+        .story {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .story-intro {
+            font-size: clamp(24px, 4vw, 30px);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 44px;
+            line-height: 1.4;
+        }
+
+        .story p {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 24px;
+            line-height: 1.9;
+        }
+
+        .story .emphasis {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .story .quote-block {
+            border-right: 4px solid var(--primary);
+            padding: 28px 36px;
+            margin: 44px 0;
+            background: rgba(245, 158, 11, 0.04);
+            border-radius: 0 16px 16px 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .story .separator {
+            text-align: center;
+            margin: 52px 0;
+            color: var(--primary);
+            font-size: 24px;
+            letter-spacing: 16px;
+        }
+
+        .story .pattern-interrupt {
+            background: var(--dark);
+            color: var(--white);
+            padding: 28px 36px;
+            border-radius: 16px;
+            margin: 44px 0;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* ============ RESULTS SHOWCASE ============ */
+        .results {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .results h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .results .results-sub {
+            text-align: center;
+            font-size: 18px;
+            color: #64748B;
+            margin-bottom: 52px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .result-card {
+            background: var(--white);
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .result-card .card-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .result-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .result-card p {
+            font-size: 15px;
+            color: #64748B;
+            line-height: 1.7;
+        }
+
+        .result-card .tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-top: 12px;
+        }
+
+        /* ============ PROBLEM ============ */
+        .problem {
+            padding: 100px 20px;
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .problem h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 56px;
+            line-height: 1.3;
+        }
+
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: var(--dark-lighter);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 28px;
+            transition: border-color 0.3s ease;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .problem-card .icon { font-size: 28px; margin-bottom: 12px; }
+
+        .problem-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-light);
+        }
+
+        .problem-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ============ TURNING POINT ============ */
+        .turning-point {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, var(--dark) 0%, #0c1220 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .turning-point h2 {
+            font-size: clamp(26px, 4vw, 44px);
+            font-weight: 900;
+            margin-bottom: 32px;
+            line-height: 1.3;
+        }
+
+        .turning-point h2 .highlight { color: var(--primary); }
+
+        .turning-point p {
+            font-size: 19px;
+            color: var(--gray-light);
+            max-width: 700px;
+            margin: 0 auto 24px;
+            line-height: 1.8;
+        }
+
+        /* ============ NOT FOR YOU ============ */
+        .not-for-you {
+            padding: 80px 20px;
+            background: #1a1015;
+            color: var(--white);
+        }
+
+        .not-for-you h2 {
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--red);
+        }
+
+        .not-for-you-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .not-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 17px;
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        .not-item .x-mark {
+            color: var(--red);
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .not-for-you .closing {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ============ FOR WHO ============ */
+        .for-who {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .for-who h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .for-who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .for-who-card {
+            padding: 28px;
+            border-radius: 16px;
+            background: var(--light);
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+
+        .for-who-card:hover { border-color: var(--green); }
+
+        .for-who-card .check {
+            color: var(--green);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .for-who-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .for-who-card p {
+            font-size: 15px;
+            color: #64748B;
+            line-height: 1.7;
+        }
+
+        /* ============ TRANSFORMATION ============ */
+        .transformation {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .transformation h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .transform-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            max-width: 920px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .transform-col h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .transform-col.before h3 { color: var(--red); }
+        .transform-col.after h3 { color: var(--green); }
+
+        .transform-item {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .before .transform-item {
+            background: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.12);
+            color: #991B1B;
+        }
+
+        .after .transform-item {
+            background: rgba(34, 197, 94, 0.06);
+            border: 1px solid rgba(34, 197, 94, 0.12);
+            color: #166534;
+        }
+
+        .transform-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            padding-top: 56px;
+        }
+
+        /* ============ OFFER / MODULES ============ */
+        .offer {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .offer h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .offer .offer-sub {
+            text-align: center;
+            font-size: 18px;
+            color: #64748B;
+            margin-bottom: 56px;
+            line-height: 1.6;
+        }
+
+        .modules {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .module {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 14px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+
+        .module:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-color: var(--primary);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .module-number {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--dark);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 38px;
+            font-weight: 800;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .module h3 { font-size: 18px; font-weight: 700; }
+
+        .module p {
+            font-size: 15px;
+            color: #64748B;
+            padding-right: 54px;
+            line-height: 1.7;
+        }
+
+        /* ============ COST COMPARISON ============ */
+        .cost-compare {
+            padding: 80px 20px;
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .cost-compare h2 {
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .cost-table {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 16px;
+        }
+
+        .cost-row .cost-label { color: var(--gray-light); }
+
+        .cost-row .cost-price {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .cost-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .cost-total .cost-price { color: var(--red); }
+
+        .cost-vs {
+            text-align: center;
+            margin-top: 40px;
+            padding: 36px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 20px;
+        }
+
+        .cost-vs .vs-label { font-size: 16px; color: var(--gray); margin-bottom: 8px; }
+
+        .cost-vs .vs-price {
+            font-size: clamp(40px, 7vw, 56px);
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .cost-vs .vs-note { font-size: 15px; color: var(--gray); margin-top: 8px; }
+
+        /* ============ STACK ============ */
+        .stack {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .stack h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .stack-table {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .stack-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 17px;
+        }
+
+        .stack-item .item-name { font-weight: 500; }
+
+        .stack-item .item-value {
+            color: var(--gray);
+            text-decoration: line-through;
+            font-size: 15px;
+            flex-shrink: 0;
+            margin-right: 16px;
+        }
+
+        .stack-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .stack-total .total-value {
+            color: var(--gray);
+            text-decoration: line-through;
+            font-size: 22px;
+        }
+
+        .price-reveal {
+            text-align: center;
+            margin-top: 48px;
+            padding: 52px 32px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-lighter) 100%);
+            border-radius: 24px;
+            color: var(--white);
+        }
+
+        .price-reveal .you-pay { font-size: 17px; color: var(--gray); margin-bottom: 12px; }
+
+        .price-reveal .price {
+            font-size: clamp(52px, 9vw, 76px);
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .price-reveal .price-note {
+            font-size: 15px;
+            color: var(--gray);
+            margin-top: 8px;
+            margin-bottom: 36px;
+        }
+
+        /* ============ GUARANTEE ============ */
+        .guarantee {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .guarantee-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 2px solid var(--green);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .guarantee-box .shield { font-size: 44px; margin-bottom: 16px; }
+
+        .guarantee-box h3 { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+
+        .guarantee-box p {
+            font-size: 17px;
+            color: #64748B;
+            line-height: 1.8;
+        }
+
+        /* ============ OBJECTION BUSTER ============ */
+        .objections-inline {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .objection-item {
+            max-width: 700px;
+            margin: 0 auto 28px;
+            background: var(--light);
+            border-radius: 16px;
+            padding: 28px 32px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .objection-item .objection {
+            font-size: 17px;
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .objection-item .response {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* ============ FAQ ============ */
+        .faq {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .faq h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #E2E8F0;
+            padding: 24px 0;
+        }
+
+        .faq-item h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .faq-item p {
+            font-size: 15px;
+            color: #64748B;
+            line-height: 1.8;
+        }
+
+        /* ============ FINAL CTA ============ */
+        .final-cta {
+            padding: 100px 20px;
+            background: linear-gradient(150deg, #080e1a 0%, var(--dark) 50%, var(--dark-lighter) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 900;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .final-cta p {
+            font-size: 19px;
+            color: var(--gray-light);
+            max-width: 620px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+        }
+
+        /* ============ STICKY MOBILE CTA ============ */
+        .sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(12px);
+            padding: 14px 20px;
+            text-align: center;
+            z-index: 1000;
+            border-top: 1px solid rgba(245, 158, 11, 0.2);
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.3);
+        }
+
+        .sticky-cta a {
+            display: block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--dark);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .sticky-cta .sticky-sub {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 6px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 20px 80px; }
+            .trust-items { gap: 20px; }
+            .trust-item { font-size: 12px; }
+            .trust-item strong { font-size: 15px; }
+            .cta-button { padding: 16px 36px; font-size: 18px; }
+            .transform-grid { grid-template-columns: 1fr; gap: 12px; }
+            .transform-arrow { transform: rotate(90deg); padding: 0; }
+            .module p { padding-right: 0; }
+            .price-reveal { padding: 36px 20px; }
+            .story-intro { font-size: 22px; }
+            .story p { font-size: 16px; }
+            .sticky-cta { display: block; }
+            body { padding-bottom: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            .trust-items { flex-direction: column; gap: 12px; }
+            .stack-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .stack-item .item-value { margin-right: 0; }
+            .cost-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="hero-badge">בלי קוד. בלי תואר. בלי תירוצים.</div>
+        <h1>
+            אף אחד לא פתח לי דלת.<br>
+            אז נכנסתי <span class="highlight">דרך החלון.</span>
+        </h1>
+        <p class="subtitle">
+            בנאדם בלי שום רקע בתכנות. בלי תואר. בלי כלום.<br>
+            בונה מערכות שלמות, אתרים ומוצרים דיגיטליים - לבד.<br>
+            ועכשיו מלמד גם אותך איך.
+        </p>
+        <a href="#pricing" class="cta-button">אני רוצה להיכנס דרך החלון</a>
+        <span class="cta-sub">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
+    </section>
+
+    <!-- ============ TRUST BAR ============ -->
+    <section class="trust-bar">
+        <div class="trust-items">
+            <div class="trust-item">
+                <strong>300K &#8594; 600K</strong>
+                מחזור שהוכפל
+            </div>
+            <div class="trust-item">
+                <strong>20+</strong>
+                מערכות שנבנו
+            </div>
+            <div class="trust-item">
+                <strong>0</strong>
+                שורות קוד
+            </div>
+            <div class="trust-item">
+                <strong>14 יום</strong>
+                אחריות מלאה
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="story">
+        <div class="container">
+            <div class="story-intro">
+                ארבע בלילה. חורף. קטנוע בחושך.<br>ועליו ילד בן 7 שעוד לא יודע שהוא ישנה את החיים שלו.
+            </div>
+
+            <p>
+                אבא שלי עבד במאפייה. לא מהסוג שמצלמים לאינסטגרם - מהסוג שמגיעים אליו בארבע בלילה בחורף, עם ידיים קפואות, ועובדים עד שהגוף כבר לא מרגיש.
+            </p>
+
+            <p>
+                הייתי רוכב איתו על הקטנוע. בן 7. מפריד בצקים קפואים, מביא דברים מהמקרר התעשייתי. וכשהייתי עייף? <span class="emphasis">ישנתי על מדפי המתכת שעליהם שמו את הלחם.</span>
+            </p>
+
+            <div class="pattern-interrupt">
+                עצור. תקרא את זה שוב.<br>
+                בן 7. ישן על מדפי לחם. ארבע בלילה.
+            </div>
+
+            <p>
+                ככה נראית ילדות בפריפריה, במשפחה של שישה ילדים, בלי כסף, בלי קשרים, בלי שום רשת ביטחון. בגיל 13 כבר עבדתי עם אבא בגינון. עבודת כפיים תחת שמש של 40 מעלות. לימודים? אקדמיה? תואר? כאילו, על מה אתם מדברים.
+            </p>
+
+            <p>
+                <span class="emphasis">אף דלת לא נפתחה בשבילי. אף פעם.</span>
+            </p>
+
+            <div class="separator">. . .</div>
+
+            <p>
+                אבל בלילות? בלילות זה היה סיפור אחר לגמרי.
+            </p>
+
+            <p>
+                כשכל העולם ישן, אני ישבתי מול המחשב. לא שיחקתי - <span class="emphasis">בניתי.</span> הקמתי שרתים, פרצתי למשחקים, יצרתי קהילות שלמות. בגיל שבו ילדים אחרים שיחקו כדורגל, אני קראתי אנציקלופדיות. בגיל 5. ובגיל 12 כבר הרמתי שרתים ופרצתי מערכות עם חבר'ה שהיו כמוני - ילדים שלא השתלבו ומצאו את העולם שלהם במסך.
+            </p>
+
+            <p>
+                כל פעם שטכנאי מחשבים היה מגיע הביתה, עמדתי לידו כמו צל. צופה בכל תנועה. מנתח כל צעד. אמרתי לאמא שלי: <span class="emphasis">"גם אני יודע לעשות את מה שהוא עושה."</span>
+            </p>
+
+            <p>
+                היא חייכה.
+                <br>אני לא צחקתי.
+            </p>
+
+            <div class="separator">. . .</div>
+
+            <p>
+                בגיל 17 עזבתי את הדת. לא עזבתי - <span class="emphasis">השתחררתי.</span> ועם השחרור הזה הגיע חושך. החושך הכי עמוק שאפשר להעלות על הדעת. עברתי דברים שאני לא הולך לפרט פה - כי זה לא הנקודה. הנקודה היא שנפלתי לתהום, ו<span class="mark">קמתי לבד.</span> תמיד לבד. כי ככה אני בנוי.
+            </p>
+
+            <p>
+                מי שאומר לך שהוא "עבר דברים קשים" ואז ממשיך הלאה - בדרך כלל לא באמת עבר. אני? עברתי. ואני פה. בונה. הולך קדימה. כי אין לי אופציה אחרת.
+            </p>
+
+            <div class="separator">. . .</div>
+
+            <p>
+                החיים המשיכו. עבודות כפיים, מכירות, חברות תקשורת, גינון. רשימת קורות חיים <span class="emphasis">שלא מביישת עשרה אנשים ביחד.</span> כל עבודה שהייתה - נכנסתי.
+            </p>
+
+            <p>
+                ואז נכנסתי לחברה קטנה כאיש מכירות. תוך שנה אחת <span class="mark">הכפלתי את המחזור שלהם - מ-300 ל-600 אלף.</span> ניהלתי את המכירות, את השיווק, את הדיגיטל, את ה-CRM, את הספקים. הכשרתי אנשי מכירות. בניתי תהליכים מאפס. הפכתי לסמנכ"ל.
+            </p>
+
+            <p>
+                אבל בפנים? ידעתי שזה עדיין לא זה. <span class="emphasis">הדבר שאני באמת רוצה לעשות - לבנות דברים מול מסך - עדיין היה סגור בפניי.</span> כי בעולם הישן, בלי לדעת לתכנת, הדלת הזו פשוט לא קיימת בשבילך.
+            </p>
+
+            <div class="quote-block">
+                ואז הגיע AI.
+                <br>הדלת? היא עדיין סגורה. שום דבר לא השתנה שם.
+                <br>אבל <strong>החלון? הוא נפתח לרווחה.</strong>
+            </div>
+
+            <p>
+                באחת החברות שעבדתי בה, לימדו אותי נוסחאות תמחור. נוסחאות מתמטיות שצריך לזכור בעל פה, לפתוח מחשבון, לחשב ידנית, ולערוך כל הצעת מחיר ידנית בוואטסאפ כמו... בואו נגיד שזה לא היה אופטימלי.
+            </p>
+
+            <p>
+                כולם קיבלו את זה. סבבה, ככה עובדים.
+                <br>אני? <span class="emphasis">אמרתי "זה מגוחך."</span>
+            </p>
+
+            <p>
+                ישבתי ובניתי מערכת שלמה. כל הנוסחאות מוטמעות, מחשבת לבד, מנפיקה הצעות מחיר, שולחת ישירות לוואטסאפ בפורמט מושלם. העובדים התחילו להשתמש בה כל יום. זמן הכשרה של אנשים חדשים? ירד לכמעט אפס.
+            </p>
+
+            <p>
+                <span class="emphasis">לא היה לי מושג איך לעשות את זה כשהתחלתי. אפס. ממש אפס.</span>
+                <br>אבל קפצתי. וזה עבד.
+            </p>
+
+            <p>
+                ואז הבנתי משהו שלקח לי 27 שנים להבין:
+            </p>
+
+            <div class="quote-block">
+                לא צריך להיות מתכנת כדי לבנות דברים ששווים כסף אמיתי. צריך להיות מספיק עקשן כדי לקפוץ בלי לראות איפה הרצפה.
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MID CTA #1 ============ -->
+    <section class="cta-break">
+        <a href="#pricing" class="cta-button">אני רוצה להיכנס דרך החלון</a>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; | חד פעמי | אחריות 14 יום</span>
+    </section>
+
+    <!-- ============ RESULTS SHOWCASE ============ -->
+    <section class="results">
+        <h2 class="fade-in">מה בנאדם בלי שורת קוד אחת בנה לבד?</h2>
+        <p class="results-sub fade-in">רק חלק ממה שבניתי. בלי מפתח. בלי מעצב. בלי אף אחד.</p>
+        <div class="results-grid">
+            <div class="result-card fade-in">
+                <div class="card-icon">&#9881;</div>
+                <h3>מערכת תמחור אוטומטית</h3>
+                <p>כל נוסחאות התמחור של חברת מטבחים, מוטמעות, מחשבות ומנפיקות הצעת מחיר שנשלחת ישירות בוואטסאפ.</p>
+                <span class="tag">חסכה שעות עבודה ביום</span>
+            </div>
+            <div class="result-card fade-in">
+                <div class="card-icon">&#128203;</div>
+                <h3>מערכת CRM מלאה</h3>
+                <p>ניהול לקוחות, סטטוסים, מעקב, תזכורות. מערכת שלמה שעובדת כמו שצריך - בלי לשלם אלפים לסיילספורס.</p>
+                <span class="tag">בנוי מאפס</span>
+            </div>
+            <div class="result-card fade-in">
+                <div class="card-icon">&#128176;</div>
+                <h3>מערכת חישוב שכר</h3>
+                <p>חישוב שכר אוטומטי שמתאים לכל מודל עסקי, לא משנה כמה מורכב. אחוזים, בונוסים, מדרגות - הכל אוטומטי.</p>
+                <span class="tag">מתאים לכל מודל</span>
+            </div>
+            <div class="result-card fade-in">
+                <div class="card-icon">&#127879;</div>
+                <h3>מערכת ניהול אירועים</h3>
+                <p>ניהול אירועים מקצה לקצה - הזמנות, אורחים, לוגיסטיקה, ספקים. מערכת שלמה שמנהלת הכל.</p>
+                <span class="tag">מקצה לקצה</span>
+            </div>
+            <div class="result-card fade-in">
+                <div class="card-icon">&#128269;</div>
+                <h3>כלי סריקת רעיונות עסקיים</h3>
+                <p>סורק פורומים, רשתות חברתיות וקבוצות, מוצא בעיות שאנשים מחפשים פתרון להן, ומציג רעיונות עסקיים.</p>
+                <span class="tag">עובד 24/7 לבד</span>
+            </div>
+            <div class="result-card fade-in">
+                <div class="card-icon">&#127760;</div>
+                <h3>אתרים, דפי נחיתה, אוטומציות</h3>
+                <p>דפי מכירה שמוכרים, אתרים שעובדים, אוטומציות שרצות ברקע. כל מה שעסק צריך ברמה הדיגיטלית.</p>
+                <span class="tag">עשרות פרויקטים</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STORY CONTINUES ============ -->
+    <section class="story" style="padding-top: 80px;">
+        <div class="container">
+            <p>
+                מאז? לא עצרתי. כל לילה - בונה. מערכת אחרי מערכת. כלי אחרי כלי. <span class="emphasis">הכל. לבד. בלי שורת קוד אחת.</span>
+            </p>
+
+            <p>
+                אותו ילד שישן על מדפי הלחם במאפייה בארבע בלילה? היום הוא יושב בלילות - כי בלילות הוא תמיד עבד הכי טוב - ובונה מערכות שאנשים שלמדו מדעי המחשב לא בטוחים שהם יכולים לבנות.
+            </p>
+
+            <p>
+                לא בגלל שהוא גאון. לא בגלל שמישהו נתן לו הזדמנות.
+                <br>בגלל שהוא מעולם לא חיכה שיפתחו לו דלת.
+                <br><span class="emphasis">הוא תמיד מצא את החלון.</span>
+            </p>
+
+            <div class="quote-block">
+                ועכשיו, בפעם הראשונה, אני פותח את החלון הזה גם בשבילך.
+                <br><br>
+                כי אם אני - בנאדם שישן על מדפי לחם, בלי לימודים, בלי כלום - מסוגל לבנות כל דבר דיגיטלי שעולה לי לראש, <span class="mark">אז גם אתה. ואתה יודע שאני צודק.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem">
+        <h2>בוא נדבר תכל'ס.<br>כמה מהמשפטים האלה שלך?</h2>
+        <div class="problem-cards">
+            <div class="problem-card fade-in">
+                <div class="icon">&#128184;</div>
+                <h3>"שילמתי 12,000 על אתר שנראה כמו תבנית של וויקס"</h3>
+                <p>ועכשיו כל שינוי קטן עולה עוד 2,000. כל פיצ'ר חדש - עוד שבועות. אתה בן ערובה של מפתח שאתה אפילו לא בטוח שהוא טוב.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <div class="icon">&#128161;</div>
+                <h3>"יש לי רעיון שלא נותן לי לישון בלילה"</h3>
+                <p>אתה רואה את זה. אתה יודע שזה שווה כסף. אבל בין הרעיון לבין מוצר חי יש תהום שנקראת "אני לא יודע לבנות את זה" - ואין לך 50 אלף למפתח.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <div class="icon">&#128560;</div>
+                <h3>"כולם כבר עם AI ואני עדיין בהתחלה"</h3>
+                <p>כל יום עובר ואתה מרגיש שהרכבת עוזבת בלעדיך. ילדים בני 20 בונים מוצרים ואתה עדיין לא מבין מה זה פרומפט. זה לא טיפשות - זה שאף אחד לא הראה לך.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <div class="icon">&#128274;</div>
+                <h3>"אני תלוי בכולם ושונא את זה"</h3>
+                <p>תלוי במפתח, בפרילנסר, במעצב, בטכנולוג. כל פעם שאתה צריך משהו דיגיטלי, אתה צריך לבקש, לחכות, לשלם ולהתפלל שיהיה בסדר.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TURNING POINT ============ -->
+    <section class="turning-point">
+        <h2>
+            תפסיק רגע.<br>
+            <span class="highlight">תחשוב על זה ככה:</span>
+        </h2>
+        <p>
+            מה היית עושה אם מחר בבוקר היית קם ויודע לבנות כל דבר דיגיטלי שעולה לך לראש?
+        </p>
+        <p>
+            אתר? בנוי. מערכת ניהול לעסק? בנוי. דף נחיתה שמוכר? בנוי. כלי שחוסך לך שעות עבודה ביום? <span style="color: var(--primary); font-weight: 700;">בנוי.</span>
+        </p>
+        <p>
+            לא "בעוד שנה כשתלמד לתכנת."
+            <br>לא "כשיהיה תקציב."
+            <br>לא "כשמישהו יעזור לך."
+        </p>
+        <p style="color: var(--primary); font-weight: 700; font-size: 24px;">
+            לבד. השבוע. בלי שום ידע קודם.
+        </p>
+        <p>
+            נשמע לא ריאלי? גם לי זה נשמע ככה. ואז בניתי מערכת תמחור שלמה לחברה בלי שהיה לי מושג איך, ואחריה עוד אחת, ועוד אחת.
+        </p>
+    </section>
+
+    <!-- ============ MID CTA #2 ============ -->
+    <section class="cta-break">
+        <a href="#pricing" class="cta-button">אני רוצה את הכלים האלה</a>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום</span>
+    </section>
+
+    <!-- ============ NOT FOR YOU ============ -->
+    <section class="not-for-you">
+        <h2 class="fade-in">דרך החלון זה לא בשביל כולם.</h2>
+        <div class="not-for-you-list">
+            <div class="not-item fade-in">
+                <span class="x-mark">&#10007;</span>
+                <span>אם אתה מחפש פתרון קסם - לוחץ כפתור והכסף מגיע - עזוב, זה לא פה. אני לא מוכר חלומות.</span>
+            </div>
+            <div class="not-item fade-in">
+                <span class="x-mark">&#10007;</span>
+                <span>אם אתה רוצה לשבת ולהקשיב להרצאות בלי לעשות כלום - זה לא קורס תיאורטי. פה בונים.</span>
+            </div>
+            <div class="not-item fade-in">
+                <span class="x-mark">&#10007;</span>
+                <span>אם אין לך כמה שעות בשבוע להקדיש - אל תכנס. אי אפשר לבנות דברים אמיתיים בחמש דקות ביום.</span>
+            </div>
+            <div class="not-item fade-in">
+                <span class="x-mark">&#10007;</span>
+                <span>אם אתה מחפש מישהו שידבר איתך יפה ובעדינות ויגיד לך שהכל בסדר - אני לא הבנאדם הזה. אני ישיר, בוטה, ואומר את מה שצריך לשמוע.</span>
+            </div>
+        </div>
+        <div class="closing fade-in">
+            אני לא מביא קסמים. אני מביא כלים.<br>
+            מי שעובד - בונה. מי שלא - לא. פשוט.
+        </div>
+    </section>
+
+    <!-- ============ FOR WHO ============ -->
+    <section class="for-who">
+        <h2 class="fade-in">אבל אם אתה אחד מאלה? תמשיך לקרוא.</h2>
+        <div class="for-who-grid">
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>יש לך עסק ואתה בן ערובה</h3>
+                <p>של מפתח, מעצב, או פרילנסר שגובה ממך 2,000 שקל על כל שינוי. אתה רוצה עצמאות? תבנה את הדברים בעצמך. נקודה.</p>
+            </div>
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>אתה פרילנסר שרוצה לשדרג</h3>
+                <p>תחשוב מה קורה כשאתה מגיע ללקוח ואומר "אני גם בונה אתרים, מערכות ודפי נחיתה." ההכנסה שלך? מוכפלת. המיצוב שלך? משתנה לחלוטין.</p>
+            </div>
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>יש לך רעיון שלא נותן לך לישון</h3>
+                <p>אבל אין לך 50,000 שקל לפיתוח. אז הרעיון נשאר בראש ומת לאט. עם הכלים האלה? תבנה MVP תוך ימים. לבד. בלי אף שקל על מפתח.</p>
+            </div>
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>אתה בשיווק או מכירות</h3>
+                <p>ואתה רוצה לבנות דפי נחיתה, משפכים וכלים - בלי לחכות שבוע לצוות פיתוח. בלי להתחנן. בלי "זה בבקלוג." אתה בונה ומעלה. היום.</p>
+            </div>
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>אתה שכיר שרוצה לצאת מהמטריקס</h3>
+                <p>יש לך עבודה. היא משלמת את החשבונות. אבל אתה יודע שיש לך יותר. תבנה משהו בצד, תבדוק רעיון, תתחיל להרוויח מזה - בלי לוותר על המשכורת.</p>
+            </div>
+            <div class="for-who-card fade-in">
+                <div class="check">&#10003;</div>
+                <h3>אתה מרגיש שהרכבת עוזבת</h3>
+                <p>כל יום עוד כותרת על AI. עוד כלי. עוד אפליקציה שמישהו בנה. ואתה עדיין בהתחלה. תשמע - הרכבת לא עזבה עדיין. אבל היא לא הולכת לחכות הרבה.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TRANSFORMATION ============ -->
+    <section class="transformation">
+        <h2 class="fade-in">מה ישתנה אצלך? בואו נדבר תכל'ס.</h2>
+        <div class="transform-grid">
+            <div class="transform-col before">
+                <h3>עכשיו</h3>
+                <div class="transform-item fade-in">רעיון מטורף שתקוע בראש כבר חודשים - ולא זז</div>
+                <div class="transform-item fade-in">"כמה יעלה לי לפתח את זה?" - ותמיד התשובה מכאיבה</div>
+                <div class="transform-item fade-in">מחכה לפרילנסר שיחזיר הודעה. כבר שבוע.</div>
+                <div class="transform-item fade-in">כל הפיד מלא ב"בניתי אפליקציה עם AI" ואתה עוד לא מבין מאיפה מתחילים</div>
+                <div class="transform-item fade-in">משלם 2,000 על שינוי של כפתור באתר. בשנת 2026.</div>
+            </div>
+            <div class="transform-arrow">&#8592;</div>
+            <div class="transform-col after">
+                <h3>אחרי דרך החלון</h3>
+                <div class="transform-item fade-in">יושב, בונה, מעלה לאוויר. לבד. אף אחד לא מעורב.</div>
+                <div class="transform-item fade-in">"כמה יעלה?" - אפס. כי אתה בנית את זה בעצמך.</div>
+                <div class="transform-item fade-in">צריך שינוי? עשית אותו עכשיו. תוך דקות. לא ימים.</div>
+                <div class="transform-item fade-in">אתה זה שמעלה פוסט "בניתי מערכת שלמה ביומיים" - ואנשים לא מאמינים</div>
+                <div class="transform-item fade-in">עולה לך רעיון ביום שלישי? עד חמישי יש לך מוצר חי.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MID CTA #3 ============ -->
+    <section class="cta-break">
+        <a href="#pricing" class="cta-button">אני רוצה את השינוי הזה</a>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום</span>
+    </section>
+
+    <!-- ============ WHAT YOU GET ============ -->
+    <section class="offer">
+        <h2 class="fade-in">אז מה בדיוק יש בפנים?</h2>
+        <p class="offer-sub fade-in">לא הרצאות שמרדימות. לא תיאוריה שאף אחד לא משתמש בה.<br>כל מודול = פרויקט אמיתי שאתה בונה בידיים.</p>
+
+        <div class="modules">
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">1</span>
+                    <h3>"מי אתה ומה אתה יכול לבנות" - הכרות עם הכלים</h3>
+                </div>
+                <p>Claude, Cursor, ושאר הכלים שהפכו אותי מבנאדם שלא כתב שורת קוד בחיים - למישהו שבונה מערכות שלמות. תקבל את אותו הסטאפ שאני משתמש בו כל יום. בדיוק.</p>
+            </div>
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">2</span>
+                    <h3>"תבנה אתר שלם. היום. לבד." - הפרויקט הראשון</h3>
+                </div>
+                <p>לא "איך בונים אתר בתיאוריה." אתה פותח מחשב, עוקב אחריי צעד-אחרי-צעד, ובסוף המודול יש לך אתר חי באוויר. שלך. שאתה בנית. לבד.</p>
+            </div>
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">3</span>
+                    <h3>"הכלים ששווים אלפים" - מערכות עסקיות</h3>
+                </div>
+                <p>CRM, מערכת תמחור אוטומטית, כלי ניהול - דברים שעסקים משלמים 5,000-15,000 שקל עליהם. אתה תבנה את שלך. לבד. בלי לשלם לאף אחד.</p>
+            </div>
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">4</span>
+                    <h3>"תבנה פעם אחת, ירוץ לבד לנצח" - אוטומציות</h3>
+                </div>
+                <p>מערכות שעובדות בשבילך 24/7. שולחות הודעות, מנהלות תהליכים, חוסכות לך שעות כל יום. אתה בונה, הולך לישון, הן ממשיכות לעבוד.</p>
+            </div>
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">5</span>
+                    <h3>"מכונת שיווק שמוכרת בשינה" - דפי נחיתה ומשפכים</h3>
+                </div>
+                <p>דף מכירה שמביא לידים. משפך שהופך מבקרים ללקוחות. מערכת שלמה שמוכרת בשבילך גם כשאתה ישן, באימון, עם הילדים - לא משנה.</p>
+            </div>
+            <div class="module fade-in">
+                <div class="module-header">
+                    <span class="module-number">6</span>
+                    <h3>"מרעיון למוצר שמשלמים עליו" - השקה ראשונה</h3>
+                </div>
+                <p>ניקח רעיון מהראש שלך ונהפוך אותו למוצר דיגיטלי חי, אמיתי, שאנשים נכנסים אליו ומשלמים עליו. זה המודול שבו אתה מבין שכל הכללים השתנו.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COST COMPARISON ============ -->
+    <section class="cost-compare">
+        <h2 class="fade-in">בוא נדבר על כסף אמיתי לרגע</h2>
+        <div class="cost-table">
+            <div class="cost-row fade-in">
+                <span class="cost-label">מפתח שיבנה לך אתר</span>
+                <span class="cost-price">5,000 - 15,000 &#8362;</span>
+            </div>
+            <div class="cost-row fade-in">
+                <span class="cost-label">מערכת CRM מותאמת אישית</span>
+                <span class="cost-price">10,000 - 30,000 &#8362;</span>
+            </div>
+            <div class="cost-row fade-in">
+                <span class="cost-label">דף נחיתה מקצועי</span>
+                <span class="cost-price">2,000 - 5,000 &#8362;</span>
+            </div>
+            <div class="cost-row fade-in">
+                <span class="cost-label">אוטומציות ואינטגרציות</span>
+                <span class="cost-price">3,000 - 8,000 &#8362;/חודש</span>
+            </div>
+            <div class="cost-total fade-in">
+                <span>סה"כ רק כדי להתחיל</span>
+                <span class="cost-price">20,000 - 60,000 &#8362;</span>
+            </div>
+        </div>
+        <div class="cost-vs fade-in">
+            <div class="vs-label">או שתלמד לבנות הכל לבד:</div>
+            <div class="vs-price">349 &#8362;</div>
+            <div class="vs-note">חד פעמי. לכל החיים. בלי לשלם לאף אחד יותר.</div>
+        </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="stack" id="pricing">
+        <h2 class="fade-in">בוא נעשה חשבון</h2>
+        <div class="stack-table">
+            <div class="stack-item fade-in">
+                <span class="item-name">6 מודולים מלאים - מאפס עד מוצר חי שמרוויח כסף</span>
+                <span class="item-value">4,800 &#8362;</span>
+            </div>
+            <div class="stack-item fade-in">
+                <span class="item-name">ספריית פרומפטים מוכנים - מה שלקח לי חודשים לבנות</span>
+                <span class="item-value">1,200 &#8362;</span>
+            </div>
+            <div class="stack-item fade-in">
+                <span class="item-name">קבצי פרויקט מוכנים - משכפל, משנה, משתמש</span>
+                <span class="item-value">800 &#8362;</span>
+            </div>
+            <div class="stack-item fade-in">
+                <span class="item-name">עדכונים וכלים חדשים - לכל החיים, בלי תוספת</span>
+                <span class="item-value">1,200 &#8362;</span>
+            </div>
+            <div class="stack-item fade-in">
+                <span class="item-name">בונוס: "ארגז הכלים" - כל מה שאני משתמש בו, מדורג</span>
+                <span class="item-value">400 &#8362;</span>
+            </div>
+            <div class="stack-total fade-in">
+                <span>שווי אמיתי</span>
+                <span class="total-value">8,400 &#8362;</span>
+            </div>
+        </div>
+
+        <div class="price-reveal fade-in">
+            <div class="you-pay">אבל אתה לא משלם 8,400. ולא 4,000. ולא 2,000.</div>
+            <div class="price">349 &#8362;</div>
+            <div class="price-note">תשלום חד פעמי. גישה לכל החיים. בלי מנוי. בלי הפתעות.</div>
+            <a href="#checkout" class="cta-button">אני נכנס דרך החלון - 349 &#8362;</a>
+            <span class="cta-sub" style="color: var(--gray);">זה פחות ממה שאתה משלם על ארוחה זוגית. וזה ישנה לך את ההכנסה.</span>
+        </div>
+    </section>
+
+    <!-- ============ GUARANTEE ============ -->
+    <section class="guarantee">
+        <div class="guarantee-box fade-in">
+            <div class="shield">&#128737;</div>
+            <h3>14 יום. אם לא בנית כלום - כל שקל חוזר.</h3>
+            <p>
+                אני לא הולך לבקש ממך "לתת צ'אנס." אני לא צריך.
+                <br><br>
+                תכנס. תעבור על החומר. תנסה לבנות.
+                <br>אם אחרי 14 יום אתה מרגיש שזה לא שווה - הודעה אחת, ואני מחזיר לך הכל. כל שקל. בלי שאלות, בלי "למה", בלי סיבוכים.
+                <br><br>
+                <strong>אני שם את הכסף שלי איפה שהפה שלי.</strong> כי אני יודע שברגע שתראה מה אתה מסוגל לבנות, לא תרצה לחזור אחורה.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ OBJECTION BUSTERS ============ -->
+    <section class="objections-inline">
+        <div class="objection-item fade-in">
+            <div class="objection">"אבל אני לא טכני בכלל..."</div>
+            <div class="response">גם אני לא. ממש לא. זו בדיוק הנקודה. אני לא מתכנת שמלמד טכנולוגיה. אני בנאדם עסקי שלמד לבנות - ומלמד אותך לעשות את אותו דבר.</div>
+        </div>
+        <div class="objection-item fade-in">
+            <div class="objection">"אבל יש כבר מלא קורסים על ויב קודינג..."</div>
+            <div class="response">נכון. כמה מהם נבנו על ידי מישהו שבנה מערכת תמחור שלמה לחברה? שהכפיל מחזור? שבנה 20+ מערכות אמיתיות? הם מלמדים טכניקה. אני מלמד אותך לבנות דברים <strong>שאנשים משלמים עליהם.</strong></div>
+        </div>
+        <div class="objection-item fade-in">
+            <div class="objection">"349 שקל עדיין כסף..."</div>
+            <div class="response">כמה שילמת בפעם האחרונה על שינוי באתר? כמה עלתה לך ההצעת מחיר מהמפתח? בדיוק. 349 שקל זה פחות ממה שאתה תשלם על שינוי כפתור אחד. וכאן אתה לומד לבנות הכל לבד. לנצח.</div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq">
+        <h2 class="fade-in">שאלות ששואלים אותי כל הזמן</h2>
+        <div class="faq-list">
+            <div class="faq-item fade-in">
+                <h3>"אני לא מבין כלום בתכנות. בכלל. אפס."</h3>
+                <p>מעולה, אז אנחנו אותו דבר. אני לא מתכנת. לא למדתי מדעי המחשב. לא סיימתי תיכון ברמה הזו. הקורס הזה נבנה בדיוק בשביל אנשים כמוני וכמוך - אנשים שרוצים לבנות, לא לכתוב קוד.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <h3>"מה ההבדל בינך לבין כל קורסי הוויב קודינג שיש?"</h3>
+                <p>הם מלמדים טכניקה. אני מלמד אותך לבנות דברים <strong>שאנשים משתמשים בהם ומשלמים עליהם.</strong> מערכות עסקיות אמיתיות, כלים שעובדים, מוצרים שלמים. הגישה שלי עסקית, לא טכנית. כי אני בנאדם עסקי שלמד לבנות - לא מתכנת שמלמד טכנולוגיה.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <h3>"כמה זמן זה לוקח?"</h3>
+                <p>תלוי בך. אפשר לעבור את הקורס בשבוע-שבועיים בקצב רגוע. אבל הנקודה היא שכבר אחרי המודול הראשון תבנה משהו אמיתי לבד. לא תיאוריה - תוצאה.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <h3>"צריך לשלם על כלים נוספים?"</h3>
+                <p>רוב הכלים שאני משתמש בהם ומלמד יש להם גרסאות חינמיות שמספיקות להתחלה. אני מראה לך בדיוק מה צריך ומה לא - בלי הוצאות מיותרות.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <h3>"מה אם לא יעבוד לי?"</h3>
+                <p>כל מודול בנוי צעד-אחרי-צעד עם תבניות מוכנות שאתה פשוט משכפל. ואם בכל זאת מרגיש שזה לא בשבילך - יש אחריות 14 יום. כל שקל חוזר. בלי שאלות, בלי דרמות.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <h3>"למה זה עולה רק 349 שקל? מה הקאץ'?"</h3>
+                <p>אין קאץ'. תשמע, אני הגעתי ממקום שבו אף אחד לא נתן לי גישה לכלום. לא לידע, לא להזדמנויות, לא לכלים. המחיר הזה קיים כי אני רוצה שכל אחד יוכל להיכנס דרך החלון - גם מי שהמצב שלו דומה למה שלי היה.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final-cta">
+        <p style="font-size: 17px; max-width: 640px; margin: 0 auto 40px; opacity: 0.7;">
+            אני יודע מה אתה מרגיש. את אותו דבר שהרגשתי כשישנתי על מדפי לחם, כשעבדתי בגינון תחת שמש של 40 מעלות, כשהכפלתי מחזור לחברה וקיבלתי טפיחה על השכם ומשכורת ביישנית.
+        </p>
+        <p style="font-size: 19px; max-width: 640px; margin: 0 auto 32px; color: var(--white);">
+            את התחושה שאתה שווה יותר. שאתה <span style="color: var(--primary)">יכול</span> יותר. שיש בך משהו שפשוט לא מצא את הדרך לצאת.
+        </p>
+        <h2>
+            הנה הדרך.<br>
+            <span style="color: var(--primary)">דרך החלון.</span>
+        </h2>
+        <p style="max-width: 640px; margin: 0 auto 16px;">
+            אני לא מבטיח שזה יהיה קל. אני מבטיח שזה יהיה שווה.
+        </p>
+        <p style="max-width: 640px; margin: 0 auto 44px; font-size: 17px;">
+            כי אם בנאדם שגדל בלי כלום, עבר דברים שהוא אפילו לא מתאר פה, ובנה הכל לבד מאפס - יכול לעשות את זה?
+            <br><span style="color: var(--primary); font-weight: 700;">אתה גם.</span>
+        </p>
+        <a href="#pricing" class="cta-button">אני נכנס דרך החלון - 349 &#8362;</a>
+        <span class="cta-sub">חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
+    </section>
+
+    <!-- ============ STICKY MOBILE CTA ============ -->
+    <div class="sticky-cta">
+        <a href="#pricing">אני נכנס דרך החלון - 349 &#8362;</a>
+        <div class="sticky-sub">חד פעמי | אחריות 14 יום</div>
+    </div>
+
+    <!-- ============ SCROLL ANIMATIONS ============ -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+
+        const stickyCta = document.querySelector('.sticky-cta');
+        const hero = document.querySelector('.hero');
+        const finalCta = document.querySelector('.final-cta');
+
+        if (stickyCta && window.innerWidth <= 768) {
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const heroBottom = hero.offsetTop + hero.offsetHeight;
+                const finalTop = finalCta.offsetTop - window.innerHeight;
+
+                if (scrollY > heroBottom && scrollY < finalTop) {
+                    stickyCta.style.display = 'block';
+                } else {
+                    stickyCta.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

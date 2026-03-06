@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="דרך החלון - קורס מעשי לבניית מוצרים דיגיטליים בלי שורת קוד. 349 ₪ חד פעמי. בנה אתרים, מערכות ומוצרים דיגיטליים לבד עם כלי AI.">
+    <meta name="theme-color" content="#0F172A">
+    <meta property="og:title" content="דרך החלון - בנה כל דבר דיגיטלי בלי שורת קוד אחת">
+    <meta property="og:description" content="קורס מעשי שמלמד אותך לבנות אתרים, מערכות ומוצרים דיגיטליים לבד עם כלי AI. 349 ₪ חד פעמי.">
+    <meta property="og:type" content="website">
     <title>דרך החלון - בנה כל דבר דיגיטלי בלי שורת קוד אחת</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -63,12 +68,21 @@
             text-decoration: none;
             transition: all 0.3s ease;
             box-shadow: 0 4px 24px rgba(245, 158, 11, 0.3);
+            -webkit-tap-highlight-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .hero .cta-button {
             animation: pulse-glow 2.5s ease-in-out infinite;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 40px rgba(245, 158, 11, 0.45);
+        }
+
+        .cta-button:focus-visible {
+            outline: 3px solid var(--primary-light);
+            outline-offset: 4px;
         }
 
         @keyframes pulse-glow {
@@ -80,7 +94,7 @@
             display: block;
             margin-top: 14px;
             font-size: 14px;
-            color: var(--gray);
+            color: var(--gray-light);
         }
 
         .cta-break {
@@ -130,7 +144,7 @@
             padding: 8px 28px;
             border-radius: 50px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 400;
             margin-bottom: 36px;
             letter-spacing: 0.5px;
         }
@@ -149,7 +163,7 @@
 
         .hero .subtitle {
             font-size: clamp(17px, 2.8vw, 22px);
-            font-weight: 300;
+            font-weight: 400;
             color: var(--gray-light);
             max-width: 680px;
             margin: 0 auto 52px;
@@ -215,11 +229,11 @@
         }
 
         .story .quote-block {
-            border-right: 4px solid var(--primary);
+            border-inline-start: 4px solid var(--primary);
             padding: 28px 36px;
             margin: 44px 0;
             background: rgba(245, 158, 11, 0.04);
-            border-radius: 0 16px 16px 0;
+            border-radius: 16px 0 0 16px;
             font-size: 20px;
             font-weight: 500;
             color: var(--dark);
@@ -363,7 +377,7 @@
 
         .problem-card p {
             font-size: 15px;
-            color: var(--gray);
+            color: #B0BEC5;
             line-height: 1.7;
         }
 
@@ -613,7 +627,7 @@
         .module p {
             font-size: 15px;
             color: #64748B;
-            padding-right: 54px;
+            padding-inline-start: 54px;
             line-height: 1.7;
         }
 
@@ -672,7 +686,7 @@
             border-radius: 20px;
         }
 
-        .cost-vs .vs-label { font-size: 16px; color: var(--gray); margin-bottom: 8px; }
+        .cost-vs .vs-label { font-size: 16px; color: var(--gray-light); margin-bottom: 8px; }
 
         .cost-vs .vs-price {
             font-size: clamp(40px, 7vw, 56px);
@@ -680,7 +694,7 @@
             color: var(--primary);
         }
 
-        .cost-vs .vs-note { font-size: 15px; color: var(--gray); margin-top: 8px; }
+        .cost-vs .vs-note { font-size: 15px; color: var(--gray-light); margin-top: 8px; }
 
         /* ============ STACK ============ */
         .stack {
@@ -716,7 +730,7 @@
             text-decoration: line-through;
             font-size: 15px;
             flex-shrink: 0;
-            margin-right: 16px;
+            margin-inline-start: 16px;
         }
 
         .stack-total {
@@ -743,7 +757,7 @@
             color: var(--white);
         }
 
-        .price-reveal .you-pay { font-size: 17px; color: var(--gray); margin-bottom: 12px; }
+        .price-reveal .you-pay { font-size: 17px; color: var(--gray-light); margin-bottom: 12px; }
 
         .price-reveal .price {
             font-size: clamp(52px, 9vw, 76px);
@@ -753,7 +767,7 @@
 
         .price-reveal .price-note {
             font-size: 15px;
-            color: var(--gray);
+            color: var(--gray-light);
             margin-top: 8px;
             margin-bottom: 36px;
         }
@@ -872,6 +886,26 @@
             line-height: 1.8;
         }
 
+        .final-cta .final-intro {
+            font-size: 17px;
+            max-width: 640px;
+            margin: 0 auto 40px;
+            opacity: 0.7;
+        }
+
+        .final-cta .final-feeling {
+            font-size: 19px;
+            max-width: 640px;
+            margin: 0 auto 32px;
+            color: var(--white);
+        }
+
+        .final-cta .final-proof {
+            max-width: 640px;
+            margin: 0 auto 44px;
+            font-size: 17px;
+        }
+
         /* ============ STICKY MOBILE CTA ============ */
         .sticky-cta {
             display: none;
@@ -879,8 +913,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(15, 23, 42, 0.97);
-            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.98);
             padding: 14px 20px;
             text-align: center;
             z-index: 1000;
@@ -909,26 +942,88 @@
 
         /* ============ RESPONSIVE ============ */
         @media (max-width: 768px) {
-            .hero { padding: 60px 20px 80px; }
+            .hero { padding: 48px 16px 60px; }
             .trust-items { gap: 20px; }
-            .trust-item { font-size: 12px; }
+            .trust-item { font-size: 13px; }
             .trust-item strong { font-size: 15px; }
-            .cta-button { padding: 16px 36px; font-size: 18px; }
-            .transform-grid { grid-template-columns: 1fr; gap: 12px; }
-            .transform-arrow { transform: rotate(90deg); padding: 0; }
-            .module p { padding-right: 0; }
+            .cta-button {
+                display: block;
+                padding: 16px 24px;
+                font-size: 18px;
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .transform-grid { grid-template-columns: 1fr; gap: 8px; }
+            .transform-arrow { transform: rotate(-90deg); padding: 12px 0; font-size: 28px; }
+            .module p { padding-inline-start: 0; }
             .price-reveal { padding: 36px 20px; }
             .story-intro { font-size: 22px; }
             .story p { font-size: 16px; }
             .sticky-cta { display: block; }
-            body { padding-bottom: 80px; }
+            body { padding-bottom: 90px; }
+
+            /* Section padding reduction for mobile */
+            .story { padding: 60px 16px; }
+            .results,
+            .problem,
+            .turning-point,
+            .for-who,
+            .transformation,
+            .offer,
+            .stack,
+            .faq,
+            .final-cta { padding: 60px 16px; }
+            .not-for-you,
+            .cost-compare,
+            .guarantee,
+            .objections-inline { padding: 60px 16px; }
+            .cta-break { padding: 40px 16px; }
+
+            /* Quote and pattern interrupt padding */
+            .story .quote-block { padding: 20px 24px; font-size: 18px; }
+            .story .pattern-interrupt { padding: 24px 20px; font-size: 16px; }
+            .guarantee-box { padding: 32px 20px; }
+
+            /* Turning point text */
+            .turning-point p { font-size: 17px; }
         }
 
         @media (max-width: 480px) {
+            .hero h1 br,
+            .hero .subtitle br,
+            .story-intro br,
+            .problem h2 br,
+            .offer .offer-sub br { display: none; }
             .trust-items { flex-direction: column; gap: 12px; }
+            .results-grid,
+            .problem-cards,
+            .for-who-grid { grid-template-columns: 1fr; }
             .stack-item { flex-direction: column; align-items: flex-start; gap: 4px; }
-            .stack-item .item-value { margin-right: 0; }
-            .cost-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .stack-item .item-value { margin-inline-start: 0; font-size: 14px; opacity: 0.7; }
+            .cost-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+            .cost-total { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .story .separator { letter-spacing: 10px; font-size: 20px; }
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-in { opacity: 1; transform: none; transition: none; }
+            .cta-button { animation: none; }
+        }
+
+        /* Disable hover effects on touch devices */
+        @media (hover: none) {
+            .result-card:hover,
+            .problem-card:hover,
+            .for-who-card:hover,
+            .module:hover {
+                transform: none;
+                border-color: inherit;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
@@ -993,7 +1088,7 @@
             </div>
 
             <p>
-                ככה נראית ילדות בפריפריה, במשפחה של שישה ילדים, בלי כסף, בלי קשרים, בלי שום רשת ביטחון. בגיל 13 כבר עבדתי עם אבא בגינון. עבודת כפיים תחת שמש של 40 מעלות. לימודים? אקדמיה? תואר? כאילו, על מה אתם מדברים.
+                ככה נראית ילדות בפריפריה, במשפחה של שישה ילדים, בלי כסף, בלי קשרים, בלי שום רשת ביטחון. בגיל 13 כבר עבדתי עם אבא בגינון. עבודת כפיים תחת שמש של 40 מעלות. לימודים? אקדמיה? תואר? כאילו, על מה מדברים?
             </p>
 
             <p>
@@ -1050,7 +1145,7 @@
             </div>
 
             <p>
-                באחת החברות שעבדתי בה, לימדו אותי נוסחאות תמחור. נוסחאות מתמטיות שצריך לזכור בעל פה, לפתוח מחשבון, לחשב ידנית, ולערוך כל הצעת מחיר ידנית בוואטסאפ כמו... בואו נגיד שזה לא היה אופטימלי.
+                באחת החברות שעבדתי בה, לימדו אותי נוסחאות תמחור. נוסחאות מתמטיות שצריך לזכור בעל פה, לפתוח מחשבון, לחשב ידנית, ולערוך כל הצעת מחיר ידנית בוואטסאפ כמו... בואו נגיד שזה לא ממש עבד.
             </p>
 
             <p>
@@ -1059,7 +1154,7 @@
             </p>
 
             <p>
-                ישבתי ובניתי מערכת שלמה. כל הנוסחאות מוטמעות, מחשבת לבד, מנפיקה הצעות מחיר, שולחת ישירות לוואטסאפ בפורמט מושלם. העובדים התחילו להשתמש בה כל יום. זמן הכשרה של אנשים חדשים? ירד לכמעט אפס.
+                ישבתי ובניתי מערכת שלמה. כל הנוסחאות מוטמעות בפנים. היא מחשבת לבד, מנפיקה הצעות מחיר, שולחת ישירות לוואטסאפ בפורמט מושלם. העובדים התחילו להשתמש בה כל יום. זמן הכשרה של אנשים חדשים? ירד לכמעט אפס.
             </p>
 
             <p>
@@ -1080,7 +1175,7 @@
     <!-- ============ MID CTA #1 ============ -->
     <section class="cta-break">
         <a href="#pricing" class="cta-button">אני רוצה להיכנס דרך החלון</a>
-        <span class="cta-sub" style="color: var(--gray);">349 &#8362; | חד פעמי | אחריות 14 יום</span>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
     </section>
 
     <!-- ============ RESULTS SHOWCASE ============ -->
@@ -1091,20 +1186,20 @@
             <div class="result-card fade-in">
                 <div class="card-icon">&#9881;</div>
                 <h3>מערכת תמחור אוטומטית</h3>
-                <p>כל נוסחאות התמחור של חברת מטבחים, מוטמעות, מחשבות ומנפיקות הצעת מחיר שנשלחת ישירות בוואטסאפ.</p>
+                <p>כל נוסחאות התמחור של חברת מטבחים מוטמעות בפנים. המערכת מחשבת לבד ומנפיקה הצעת מחיר שנשלחת ישירות בוואטסאפ.</p>
                 <span class="tag">חסכה שעות עבודה ביום</span>
             </div>
             <div class="result-card fade-in">
                 <div class="card-icon">&#128203;</div>
                 <h3>מערכת CRM מלאה</h3>
                 <p>ניהול לקוחות, סטטוסים, מעקב, תזכורות. מערכת שלמה שעובדת כמו שצריך - בלי לשלם אלפים לסיילספורס.</p>
-                <span class="tag">בנוי מאפס</span>
+                <span class="tag">בנויה מאפס</span>
             </div>
             <div class="result-card fade-in">
                 <div class="card-icon">&#128176;</div>
                 <h3>מערכת חישוב שכר</h3>
                 <p>חישוב שכר אוטומטי שמתאים לכל מודל עסקי, לא משנה כמה מורכב. אחוזים, בונוסים, מדרגות - הכל אוטומטי.</p>
-                <span class="tag">מתאים לכל מודל</span>
+                <span class="tag">מתאימה לכל מודל</span>
             </div>
             <div class="result-card fade-in">
                 <div class="card-icon">&#127879;</div>
@@ -1189,7 +1284,7 @@
             מה היית עושה אם מחר בבוקר היית קם ויודע לבנות כל דבר דיגיטלי שעולה לך לראש?
         </p>
         <p>
-            אתר? בנוי. מערכת ניהול לעסק? בנוי. דף נחיתה שמוכר? בנוי. כלי שחוסך לך שעות עבודה ביום? <span style="color: var(--primary); font-weight: 700;">בנוי.</span>
+            אתר? בנוי. מערכת ניהול לעסק? בנויה. דף נחיתה שמוכר? בנוי. כלי שחוסך לך שעות עבודה ביום? <span style="color: var(--primary); font-weight: 700;">בנוי.</span>
         </p>
         <p>
             לא "בעוד שנה כשתלמד לתכנת."
@@ -1207,12 +1302,12 @@
     <!-- ============ MID CTA #2 ============ -->
     <section class="cta-break">
         <a href="#pricing" class="cta-button">אני רוצה את הכלים האלה</a>
-        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום</span>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
     </section>
 
     <!-- ============ NOT FOR YOU ============ -->
     <section class="not-for-you">
-        <h2 class="fade-in">דרך החלון זה לא בשביל כולם.</h2>
+        <h2 class="fade-in">דרך החלון - לא בשביל כולם.</h2>
         <div class="not-for-you-list">
             <div class="not-item fade-in">
                 <span class="x-mark">&#10007;</span>
@@ -1254,7 +1349,7 @@
             <div class="for-who-card fade-in">
                 <div class="check">&#10003;</div>
                 <h3>יש לך רעיון שלא נותן לך לישון</h3>
-                <p>אבל אין לך 50,000 שקל לפיתוח. אז הרעיון נשאר בראש ומת לאט. עם הכלים האלה? תבנה MVP תוך ימים. לבד. בלי אף שקל על מפתח.</p>
+                <p>אבל אין לך 50,000 שקל לפיתוח. אז הרעיון נשאר בראש ומת לאט. עם הכלים האלה? תבנה גרסה ראשונה שעובדת תוך ימים. לבד. בלי אף שקל על מפתח.</p>
             </div>
             <div class="for-who-card fade-in">
                 <div class="check">&#10003;</div>
@@ -1276,7 +1371,7 @@
 
     <!-- ============ TRANSFORMATION ============ -->
     <section class="transformation">
-        <h2 class="fade-in">מה ישתנה אצלך? בואו נדבר תכל'ס.</h2>
+        <h2 class="fade-in">מה ישתנה אצלך? הנה התמונה.</h2>
         <div class="transform-grid">
             <div class="transform-col before">
                 <h3>עכשיו</h3>
@@ -1286,7 +1381,7 @@
                 <div class="transform-item fade-in">כל הפיד מלא ב"בניתי אפליקציה עם AI" ואתה עוד לא מבין מאיפה מתחילים</div>
                 <div class="transform-item fade-in">משלם 2,000 על שינוי של כפתור באתר. בשנת 2026.</div>
             </div>
-            <div class="transform-arrow">&#8592;</div>
+            <div class="transform-arrow">&#8594;</div>
             <div class="transform-col after">
                 <h3>אחרי דרך החלון</h3>
                 <div class="transform-item fade-in">יושב, בונה, מעלה לאוויר. לבד. אף אחד לא מעורב.</div>
@@ -1301,7 +1396,7 @@
     <!-- ============ MID CTA #3 ============ -->
     <section class="cta-break">
         <a href="#pricing" class="cta-button">אני רוצה את השינוי הזה</a>
-        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום</span>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
     </section>
 
     <!-- ============ WHAT YOU GET ============ -->
@@ -1372,8 +1467,8 @@
                 <span class="cost-price">2,000 - 5,000 &#8362;</span>
             </div>
             <div class="cost-row fade-in">
-                <span class="cost-label">אוטומציות ואינטגרציות</span>
-                <span class="cost-price">3,000 - 8,000 &#8362;/חודש</span>
+                <span class="cost-label">אוטומציות וחיבורים בין מערכות</span>
+                <span class="cost-price">3,000 - 8,000 &#8362;</span>
             </div>
             <div class="cost-total fade-in">
                 <span>סה"כ רק כדי להתחיל</span>
@@ -1421,7 +1516,7 @@
             <div class="you-pay">אבל אתה לא משלם 8,400. ולא 4,000. ולא 2,000.</div>
             <div class="price">349 &#8362;</div>
             <div class="price-note">תשלום חד פעמי. גישה לכל החיים. בלי מנוי. בלי הפתעות.</div>
-            <a href="#checkout" class="cta-button">אני נכנס דרך החלון - 349 &#8362;</a>
+            <a href="#pricing" class="cta-button">אני נכנס דרך החלון - 349 &#8362;</a>
             <span class="cta-sub" style="color: var(--gray);">זה פחות ממה שאתה משלם על ארוחה זוגית. וזה ישנה לך את ההכנסה.</span>
         </div>
     </section>
@@ -1442,6 +1537,12 @@
         </div>
     </section>
 
+    <!-- ============ POST-GUARANTEE CTA ============ -->
+    <section class="cta-break">
+        <a href="#pricing" class="cta-button">14 יום. אפס סיכון. אני בפנים.</a>
+        <span class="cta-sub" style="color: var(--gray);">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
+    </section>
+
     <!-- ============ OBJECTION BUSTERS ============ -->
     <section class="objections-inline">
         <div class="objection-item fade-in">
@@ -1449,12 +1550,12 @@
             <div class="response">גם אני לא. ממש לא. זו בדיוק הנקודה. אני לא מתכנת שמלמד טכנולוגיה. אני בנאדם עסקי שלמד לבנות - ומלמד אותך לעשות את אותו דבר.</div>
         </div>
         <div class="objection-item fade-in">
-            <div class="objection">"אבל יש כבר מלא קורסים על ויב קודינג..."</div>
-            <div class="response">נכון. כמה מהם נבנו על ידי מישהו שבנה מערכת תמחור שלמה לחברה? שהכפיל מחזור? שבנה 20+ מערכות אמיתיות? הם מלמדים טכניקה. אני מלמד אותך לבנות דברים <strong>שאנשים משלמים עליהם.</strong></div>
+            <div class="objection">"אבל יש כבר מלא קורסים על בנייה עם AI..."</div>
+            <div class="response">נכון. כמה מהם נבנו על ידי מישהו שבנה מערכת תמחור שלמה לחברה? שהכפיל מחזור? שבנה 20+ מערכות אמיתיות? הם מלמדים איך ללחוץ כפתורים. אני מלמד אותך לבנות דברים <strong>שאנשים משלמים עליהם.</strong></div>
         </div>
         <div class="objection-item fade-in">
             <div class="objection">"349 שקל עדיין כסף..."</div>
-            <div class="response">כמה שילמת בפעם האחרונה על שינוי באתר? כמה עלתה לך ההצעת מחיר מהמפתח? בדיוק. 349 שקל זה פחות ממה שאתה תשלם על שינוי כפתור אחד. וכאן אתה לומד לבנות הכל לבד. לנצח.</div>
+            <div class="response">כמה שילמת בפעם האחרונה על שינוי באתר? כמה עלתה לך הצעת המחיר מהמפתח? בדיוק. 349 שקל זה פחות ממה שאתה תשלם על שינוי כפתור אחד. וכאן אתה לומד לבנות הכל לבד. לנצח.</div>
         </div>
     </section>
 
@@ -1464,7 +1565,7 @@
         <div class="faq-list">
             <div class="faq-item fade-in">
                 <h3>"אני לא מבין כלום בתכנות. בכלל. אפס."</h3>
-                <p>מעולה, אז אנחנו אותו דבר. אני לא מתכנת. לא למדתי מדעי המחשב. לא סיימתי תיכון ברמה הזו. הקורס הזה נבנה בדיוק בשביל אנשים כמוני וכמוך - אנשים שרוצים לבנות, לא לכתוב קוד.</p>
+                <p>מעולה, אז אנחנו אותו דבר. אני לא מתכנת. לא למדתי מדעי המחשב. לא בגרות, לא כלום. הקורס הזה נבנה בדיוק בשביל אנשים כמוני וכמוך - אנשים שרוצים לבנות, לא לכתוב קוד.</p>
             </div>
             <div class="faq-item fade-in">
                 <h3>"מה ההבדל בינך לבין כל קורסי הוויב קודינג שיש?"</h3>
@@ -1484,32 +1585,32 @@
             </div>
             <div class="faq-item fade-in">
                 <h3>"למה זה עולה רק 349 שקל? מה הקאץ'?"</h3>
-                <p>אין קאץ'. תשמע, אני הגעתי ממקום שבו אף אחד לא נתן לי גישה לכלום. לא לידע, לא להזדמנויות, לא לכלים. המחיר הזה קיים כי אני רוצה שכל אחד יוכל להיכנס דרך החלון - גם מי שהמצב שלו דומה למה שלי היה.</p>
+                <p>אין קאץ'. תשמע, אני הגעתי ממקום שבו אף אחד לא נתן לי גישה לכלום. לא לידע, לא להזדמנויות, לא לכלים. המחיר הזה קיים כי אני רוצה שכל אחד יוכל להיכנס דרך החלון - גם מי שהמצב שלו דומה למה שהיה לי.</p>
             </div>
         </div>
     </section>
 
     <!-- ============ FINAL CTA ============ -->
     <section class="final-cta">
-        <p style="font-size: 17px; max-width: 640px; margin: 0 auto 40px; opacity: 0.7;">
+        <p class="final-intro">
             אני יודע מה אתה מרגיש. את אותו דבר שהרגשתי כשישנתי על מדפי לחם, כשעבדתי בגינון תחת שמש של 40 מעלות, כשהכפלתי מחזור לחברה וקיבלתי טפיחה על השכם ומשכורת ביישנית.
         </p>
-        <p style="font-size: 19px; max-width: 640px; margin: 0 auto 32px; color: var(--white);">
-            את התחושה שאתה שווה יותר. שאתה <span style="color: var(--primary)">יכול</span> יותר. שיש בך משהו שפשוט לא מצא את הדרך לצאת.
+        <p class="final-feeling">
+            את התחושה שאתה שווה יותר. שאתה <span class="highlight">יכול</span> יותר. שיש בך משהו שפשוט לא מצא את הדרך לצאת.
         </p>
         <h2>
             הנה הדרך.<br>
-            <span style="color: var(--primary)">דרך החלון.</span>
+            <span class="highlight">דרך החלון.</span>
         </h2>
-        <p style="max-width: 640px; margin: 0 auto 16px;">
+        <p>
             אני לא מבטיח שזה יהיה קל. אני מבטיח שזה יהיה שווה.
         </p>
-        <p style="max-width: 640px; margin: 0 auto 44px; font-size: 17px;">
+        <p class="final-proof">
             כי אם בנאדם שגדל בלי כלום, עבר דברים שהוא אפילו לא מתאר פה, ובנה הכל לבד מאפס - יכול לעשות את זה?
-            <br><span style="color: var(--primary); font-weight: 700;">אתה גם.</span>
+            <br><span class="highlight" style="font-weight: 700;">אתה גם.</span>
         </p>
         <a href="#pricing" class="cta-button">אני נכנס דרך החלון - 349 &#8362;</a>
-        <span class="cta-sub">חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
+        <span class="cta-sub">349 &#8362; חד פעמי | אחריות 14 יום | גישה לכל החיים</span>
     </section>
 
     <!-- ============ STICKY MOBILE CTA ============ -->
@@ -1539,18 +1640,26 @@
         const hero = document.querySelector('.hero');
         const finalCta = document.querySelector('.final-cta');
 
-        if (stickyCta && window.innerWidth <= 768) {
-            window.addEventListener('scroll', () => {
-                const scrollY = window.scrollY;
-                const heroBottom = hero.offsetTop + hero.offsetHeight;
-                const finalTop = finalCta.offsetTop - window.innerHeight;
+        function updateStickyVisibility() {
+            const scrollY = window.scrollY;
+            const heroBottom = hero.offsetTop + hero.offsetHeight;
+            const finalTop = finalCta.offsetTop - window.innerHeight;
+            stickyCta.style.display = (scrollY > heroBottom && scrollY < finalTop) ? 'block' : 'none';
+        }
 
-                if (scrollY > heroBottom && scrollY < finalTop) {
-                    stickyCta.style.display = 'block';
-                } else {
-                    stickyCta.style.display = 'none';
-                }
-            });
+        function handleStickyCta() {
+            if (window.innerWidth <= 768) {
+                window.addEventListener('scroll', updateStickyVisibility);
+                updateStickyVisibility();
+            } else {
+                stickyCta.style.display = 'none';
+                window.removeEventListener('scroll', updateStickyVisibility);
+            }
+        }
+
+        if (stickyCta) {
+            window.addEventListener('resize', handleStickyCta);
+            handleStickyCta();
         }
     </script>
 
